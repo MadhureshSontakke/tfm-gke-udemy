@@ -150,6 +150,7 @@ jobs:
           apply: ${{ inputs.apply }}
           destroy: ${{ inputs.destroy }}
           import: ${{ inputs.import }}
+          bucket: ${{ vars.TF_BUCKET }}  
           # subfolder: ${{ inputs.subfolder }}
 
       - name: Download Terraform Plan
