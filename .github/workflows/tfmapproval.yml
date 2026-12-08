@@ -127,7 +127,7 @@ jobs:
     environment: ${{ inputs.env }}
     name: 'Terraform Execute'
     runs-on: ubuntu-latest
-    environment: production
+    # environment: production
     needs: [terraform-plan]
     if: ${{ inputs.apply || inputs.destroy || inputs.import }}
 
