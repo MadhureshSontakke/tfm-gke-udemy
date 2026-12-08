@@ -1,0 +1,59 @@
+name: Test GCP Workload Identity Federation
+on: 
+    workflow_dispatch:
+        inputs:
+            GCP_PROJECT_ID:
+                description: "GCP Project ID"
+                required: true
+                type : string
+            GCP_WORKLOAD_IDENTITY_PROVIDER:
+                description: "GCP Workload Identity Provider"
+                required: true
+                type : string
+            GCP_SERVICE_ACCOUNT:
+                description: "GCP Service Account"
+                required: true
+                type : string
+                
+
+
+permissions:
+    contents: read
+    id-token: write
+
+jobs:
+    test-federation:
+        runs-on: ubuntu-latest
+        env:
+            GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+            GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+            GCP_SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT }}
+        steps:
+            - name: Validate configuration
+              shell: bash
+              run: |
+                set -euo pipefail
+                for name in GCP_PROJECT_ID GCP_WORKLOAD_IDENTITY_PROVIDER GCP_SERVICE_ACCOUNT; do
+                if [[ -z "${!name}" ]]; then
+                			echo "Missing repository variable: ${name}"
+                			exit 1
+                		fi
+                done
+
+            - name: Authenticate to Google Cloud
+              uses: google-github-actions/auth@v2
+              with:
+                workload_identity_provider: ${{ env.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+                service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
+                project_id: ${{ env.GCP_PROJECT_ID }}
+            - name: Set up gcloud
+              uses: google-github-actions/setup-gcloud@v2
+              with:
+                project_id: ${{ env.GCP_PROJECT_ID }}
+
+            - name: Verify federated access
+              shell: bash
+              run: |
+                		set -euo pipefail
+                    	gcloud auth list --filter=status:ACTIVE --format='value(account)'
+                        gcloud projects describe "$GCP_PROJECT_ID" --format='value(projectId)'
