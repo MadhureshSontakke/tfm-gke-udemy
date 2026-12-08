@@ -1,4 +1,4 @@
-name: Test GCP Workload Identity Federation
+name: 'Test GCP Workload Identity Federation'
 on: 
     workflow_dispatch:
         inputs:
@@ -25,9 +25,9 @@ jobs:
     test-federation:
         runs-on: ubuntu-latest
         env:
-            GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-            GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-            GCP_SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT }}
+            GCP_PROJECT_ID: ${{ inputs.GCP_PROJECT_ID }}
+            GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ inputs.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+            GCP_SERVICE_ACCOUNT: ${{ inputs.GCP_SERVICE_ACCOUNT }}
         steps:
             - name: Validate configuration
               shell: bash
