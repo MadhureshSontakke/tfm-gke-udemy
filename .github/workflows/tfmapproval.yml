@@ -83,6 +83,8 @@ jobs:
     environment: ${{ inputs.env }}
     name: 'Terraform'
     runs-on: ubuntu-latest
+    env:
+      TF_VAR_project_id: ${{ vars.PROJECT_ID }}
     # environment: production
 
     defaults:
@@ -110,9 +112,9 @@ jobs:
         # run: terraform plan -input=false
         run: |
           if [ "${{ inputs.destroy }}" == "true" ]; then
-            terraform plan -destroy -out=tfplan -input=false
+            terraform plan -destroy -out=tfplan -input=false -var-file="${{ inputs.env }}.tfvars"
           else
-            terraform plan -out=tfplan -input=false
+            terraform plan -out=tfplan -input=false -var-file="${{ inputs.env }}.tfvars"
           fi
       - name: Upload Terraform Plan
         if: ${{ inputs.plan }}
@@ -130,6 +132,8 @@ jobs:
     # environment: production
     needs: [terraform-plan]
     if: ${{ inputs.apply || inputs.destroy || inputs.import }}
+    env:
+      TF_VAR_project_id: ${{ vars.PROJECT_ID }}
 
     defaults:
       run:

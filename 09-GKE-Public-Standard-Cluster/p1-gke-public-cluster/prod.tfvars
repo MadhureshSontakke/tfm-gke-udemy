@@ -1,0 +1,5 @@
+gcp_project     = "IAM_PRESENT_IN_GITHUB_VARS"
+gcp_region1     = "us-central1"
+machine_type    = "e2-small"
+environment     = "prod"
+business_divsion = "mfa"
