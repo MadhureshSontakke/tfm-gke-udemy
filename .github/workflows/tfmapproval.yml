@@ -1,8 +1,15 @@
-name: 'Terraform Approval Run'
+name: 'Terraform Approval Run - Final and Working for TFM resource mgmt'
 
 on:
   workflow_dispatch:
     inputs:
+      env:
+        description: "Target environment"
+        required: true
+        type: choice
+        options:
+          - dev
+          - prod
       target_folder:
         description: "Select the folder to execute terraform:"
         required: true
@@ -73,6 +80,7 @@ permissions:
 
 jobs:
   terraform-plan:
+    environment: ${{ inputs.env }}
     name: 'Terraform'
     runs-on: ubuntu-latest
     # environment: production
@@ -94,7 +102,8 @@ jobs:
           target_folder: ${{ inputs.target_folder }}
           plan: ${{ inputs.plan }}
           apply: ${{ inputs.apply }}
-          destroy: ${{ inputs.destroy }}      
+          destroy: ${{ inputs.destroy }}
+          bucket: ${{ vars.TF_BUCKET }}      
 
       - name: Terraform Plan Generation
         if: ${{ inputs.plan }}
@@ -115,6 +124,7 @@ jobs:
       
 
   terraform-execute:
+    environment: ${{ inputs.env }}
     name: 'Terraform Execute'
     runs-on: ubuntu-latest
     environment: production

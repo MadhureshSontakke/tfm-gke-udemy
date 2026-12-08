@@ -10,7 +10,12 @@ inputs:
   target_folder:
     description: "Target folder for Terraform operations"
     required: true
-
+  environment:
+    description: "Environment for Terraform operations"
+    required: true
+  bucket:
+    description: "GCS bucket for Terraform state"
+    required: true
 
 runs:
   using: "composite"
@@ -35,13 +40,15 @@ runs:
             echo "Terraform Plan : ${{ inputs.plan }}"
             echo "Terraform Apply : ${{ inputs.apply }}"
             echo "Terraform Destroy : ${{ inputs.destroy }}"
-    
+            
     - name: Terraform Init
       shell: bash
       working-directory: ${{ inputs.target_folder }}
+      env:
+        TFM_BUCKET: ${{ inputs.bucket }}
       run: |
             terraform init -reconfigure \
-              -backend-config="bucket=tfm-gke-udemy-backends" \
+              -backend-config="bucket=${TFM_BUCKET}" \
               -backend-config="prefix=${PWD##*/tfm-gke-udemy/}"
 
     - name: Terraform Backend validation
