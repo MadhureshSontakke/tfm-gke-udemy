@@ -1,4 +1,4 @@
-gcp_project     = "IAM_PRESENT_IN_GITHUB_VARS"
+gcp_project     = "devops-dev-2099"
 gcp_region1     = "us-central1"
 machine_type    = "e2-small"
 environment     = "dev"
