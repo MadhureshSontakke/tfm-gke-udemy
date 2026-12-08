@@ -14,7 +14,7 @@ on:
                 description: "GCP Service Account"
                 required: true
                 type : string
-                
+
 
 
 permissions:
@@ -54,6 +54,6 @@ jobs:
             - name: Verify federated access
               shell: bash
               run: |
-                		set -euo pipefail
-                    	gcloud auth list --filter=status:ACTIVE --format='value(account)'
-                        gcloud projects describe "$GCP_PROJECT_ID" --format='value(projectId)'
+                	set -euo pipefail
+                    gcloud auth list --filter=status:ACTIVE --format='value(account)'
+                    gcloud projects describe "$GCP_PROJECT_ID" --format='value(projectId)'
