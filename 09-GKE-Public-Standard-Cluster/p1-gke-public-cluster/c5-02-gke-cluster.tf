@@ -13,6 +13,15 @@ resource "google_container_cluster" "gke_cluster" {
   subnetwork = google_compute_subnetwork.mysubnet.self_link
   # In production, change it to true (Enable it to avoid accidental deletion)
   deletion_protection = false
+
+  ### Enabling workload identity  because want to use service mesh
+  workload_identity_config {
+    workload_pool = "${var.gcp_project}.svc.id.goog"
+  }
+  # Optional: add mesh_id resource label used by Cloud Service Mesh monitoring
+  # resource_labels = {
+  #   mesh_id = "proj-${data.google_project.project.number}"
+  # }
 }
 
 

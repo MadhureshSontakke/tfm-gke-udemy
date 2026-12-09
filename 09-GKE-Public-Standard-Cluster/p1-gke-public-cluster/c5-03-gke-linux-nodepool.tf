@@ -17,7 +17,10 @@ resource "google_container_node_pool" "nodepool_1" {
       "https://www.googleapis.com/auth/cloud-platform"
     ]
     tags = [tolist(google_compute_firewall.fw_ssh.target_tags)[0]]
-  }
+    # workload_metadata_config {
+    #   mode = "GKE_METADATA"
+    }
+  
 
   autoscaling {
     min_node_count = 0
