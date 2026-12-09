@@ -1,7 +1,12 @@
 # Resource: VPC
 resource "google_compute_network" "myvpc" {
   name = "${local.name}-vpc"
-  auto_create_subnetworks = false   
+  auto_create_subnetworks = false 
+
+  provisioner "local-exec" {
+  when    = destroy
+  command = "for rule in $(gcloud compute firewall-rules list --project=\"$GCP_PROJECT\" --filter=\"network:mfa-dev-vpc\" --format='value(name)'); do gcloud compute firewall-rules delete \"$rule\" --project=\"$GCP_PROJECT\" --quiet || true; done"
+}  
 }
 
 # Resource: Subnet
