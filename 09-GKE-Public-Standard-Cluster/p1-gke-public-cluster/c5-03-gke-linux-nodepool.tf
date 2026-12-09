@@ -3,8 +3,9 @@ resource "google_container_node_pool" "nodepool_1" {
   name       = "${local.name}-node-pool-1"
   location   = var.gcp_region1
   cluster    = google_container_cluster.gke_cluster.name
-  node_count = 1
+  # node_count = 1
   node_config {
+    spot = true
     preemptible  = true
     machine_type = var.machine_type
     # Google recommends custom service accounts that have cloud-platform scope and permissions granted via IAM Roles.
@@ -13,5 +14,16 @@ resource "google_container_node_pool" "nodepool_1" {
       "https://www.googleapis.com/auth/cloud-platform"
     ]
     tags = [tolist(google_compute_firewall.fw_ssh.target_tags)[0]]
+  }
+
+  autoscaling {
+    min_node_count = 0
+    max_node_count = 1   
+  }
+
+  lifecycle {
+    ignore_changes = [
+      initial_node_count
+    ]
   }
 }
