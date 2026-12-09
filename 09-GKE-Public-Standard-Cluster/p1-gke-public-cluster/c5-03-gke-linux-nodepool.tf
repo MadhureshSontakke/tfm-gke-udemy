@@ -6,8 +6,11 @@ resource "google_container_node_pool" "nodepool_1" {
   # node_count = 1
   node_config {
     spot = true
-    preemptible  = true
+    preemptible  = false
     machine_type = var.machine_type
+    disk_size_gb = 20
+    disk_type    = "pd-standard"
+
     # Google recommends custom service accounts that have cloud-platform scope and permissions granted via IAM Roles.
     service_account = google_service_account.gke_sa.email
     oauth_scopes    = [
