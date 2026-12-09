@@ -20,10 +20,12 @@ resource "google_gke_hub_feature_membership" "service_mesh" {
   mesh {
     management = "MANAGEMENT_AUTOMATIC"
   }
+  deletion_policy = "ABANDON"
 }
 
 resource "google_gke_hub_feature" "servicemesh" {
   name       = "servicemesh"
   location   = "global"
   depends_on = [google_project_service.enabled_apis]
+  deletion_policy = "ABANDON"
 }
