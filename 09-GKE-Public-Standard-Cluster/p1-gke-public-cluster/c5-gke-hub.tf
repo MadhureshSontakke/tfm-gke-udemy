@@ -25,5 +25,5 @@ resource "google_gke_hub_feature_membership" "service_mesh" {
 resource "google_gke_hub_feature" "servicemesh" {
   name       = "servicemesh"
   location   = "global"
-  depends_on = [google_project_service.mesh_api]
+  depends_on = [google_project_service.enabled_apis]
 }
