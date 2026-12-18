@@ -144,4 +144,4 @@ jobs:
         if: ${{ inputs.deploystatus }}
         run: |
           cd ${{ inputs.subfolder }}
-          kubectl get all
+          kubectl get all -o wide
