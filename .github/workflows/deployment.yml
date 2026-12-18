@@ -3,6 +3,15 @@ name: Deployments in GKE
 on:
   workflow_dispatch:
     inputs:
+      environment:
+        description: "Select the Env"
+        required: true
+        type: choice
+        options:
+          - dev
+          - prd
+          
+
       target_folder:
         description: "Select the folder to execute terraform:"
         required: true
@@ -70,7 +79,7 @@ jobs:
   gke_deployments:
     name: 'Deployments'
     runs-on: ubuntu-latest
-    environment: production
+    environment: ${{ inputs.environment }}
 
     defaults:
       run:
@@ -95,10 +104,20 @@ jobs:
       # - name: Setup Terraform
       #   uses: hashicorp/setup-terraform@v3
 
-      - name: Kubectl installtion and GKE authentication
+      - name: Load Environment Variables
         run: |
-            echo "Installing kubectl and GKE installation"
-            gcloud container clusters get-credentials mfa-dev-gke-cluster --region us-central1 --project project-df9bb8d2-8b74-40f0-b1a
+          echo "Loading Environment Variables"
+          set -a
+          source "${{ inputs.subfolder }}/config.env"
+          set +a
+          
+          # Write the loaded variables to $GITHUB_ENV so subsequent steps can use them
+          grep -v '^#' "${{ inputs.subfolder }}/config.env" | grep -v '^$' >> "$GITHUB_ENV"
+
+      - name: Kubectl installation and GKE authentication
+        run: |
+          echo "Installing kubectl and GKE authentication"
+          gcloud container clusters get-credentials "${{ env.GKE_CLUSTER_NAME }}" --region "${{ env.REGION }}" --project "${{ env.PROJECT_ID }}"
 
       - name: Deploy 
         if: ${{ inputs.deploy }}
